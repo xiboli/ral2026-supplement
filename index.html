@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="">
+  <meta name="description" content="Scenario categories and closed-loop videos for an IEEE RA-L submission.">
+  <title>Learning Interpretable Behavior Planning from Human Demonstrations</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero hero-compact">
+    <div class="wrap">
+      <h1>Learning Interpretable Behavior Planning from Human Demonstrations</h1>
+      <p class="hero-lead">
+        Supplementary material for paper
+        <em>Learning Interpretable Behavior Planning from Human Demonstrations via Deep Maximum Entropy Inverse Reinforcement Learning</em>.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="content-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Main Video</h2>
+          <p>
+            Overview of the proposed deep maximum entropy inverse reinforcement learning behavior planning stack in closed-loop driving.
+          </p>
+        </div>
+        <div class="main-video">
+          <video
+            controls
+            preload="metadata"
+            playsinline
+            poster="assets/posters/main/main_video.jpg"
+            data-src="assets/videos/main/main_video.mp4"
+          ></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Scenario Categories</h2>
+          <p>
+            Because the planner–controller stack lacks certain driving features for some Bench2Drive scenario types
+            (e.g., parking exit or sequential lane change), not all types can be executed.
+            The 220 test routes are partitioned into the categories below.
+          </p>
+        </div>
+
+        <ul class="category-list">
+          <li>
+            <strong>Valid.</strong>
+            The dataset can be collected successfully, and the driving score is evaluated normally.
+          </li>
+          <li>
+            <strong>Non-functional.</strong>
+            The framework does not contain the corresponding features, such as parking exit,
+            turning onto a narrow street, or sequential lane change. The dataset is not collected,
+            and the driving score for this scenario is evaluated as 0.
+          </li>
+          <li>
+            <strong>Safe but unsuccessful (collected).</strong>
+            These scenarios are difficult to complete safely because of dense traffic or restrictive traffic situations.
+            Datasets are still collected, and the vehicle stops safely before entering unsafe traffic conditions.
+            Driving scores are evaluated normally.
+          </li>
+          <li>
+            <strong>Safe but unsuccessful (omitted).</strong>
+            These scenarios are omitted to prevent dataset bias. Their driving scores have already been recorded
+            in the safe but unsuccessful (collected) category and are therefore not considered here.
+          </li>
+          <li>
+            <strong>Initialization failure.</strong>
+            Scenarios cannot be initialized as in the original Bench2Drive datasets.
+            This can be caused by the ROS&nbsp;2 control interface or by traffic participants that do not behave
+            as in the expert datasets. These datasets are not collected, and the driving score is evaluated as 0.
+          </li>
+        </ul>
+
+        <div class="charts-row">
+          <figure class="chart-card">
+            <div class="chart-head">
+              <h3>Route category composition</h3>
+              <p>220 Bench2Drive test routes. Move the mouse over a pie slice to see how many routes it contains and its share (%).</p>
+            </div>
+            <div class="chart-canvas-wrap chart-canvas-wrap--pie">
+              <canvas id="pieChart" aria-label="Interactive pie chart of route categories"></canvas>
+            </div>
+            <div id="pieLegend" class="chart-legend"></div>
+          </figure>
+
+          <figure class="chart-card">
+            <div class="chart-head">
+              <h3>Scenario-type distribution</h3>
+              <p>Expert dataset versus Bench2Drive. Move the mouse over a bar to see percentages; click the legend to show or hide a series.</p>
+            </div>
+            <div class="chart-canvas-wrap chart-canvas-wrap--bars">
+              <canvas id="barChart" aria-label="Interactive scenario distribution bar chart"></canvas>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="video-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Closed-Loop Videos</h2>
+          <p>
+            Each clip shows the CARLA world view, camera view, selected hybrid A* trajectory, and SVF heatmap.
+          </p>
+        </div>
+
+        <h3 class="video-group-title">Successful Scenarios</h3>
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/successful/ParkedObstacle.jpg" data-src="assets/videos/successful/ParkedObstacle.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Parked Obstacle</h4>
+              <p>Selects an overtake / on-route candidate around a parked obstacle while preserving comfort.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/successful/PedestrainsCrossing.jpg" data-src="assets/videos/successful/PedestrainsCrossing.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Pedestrians Crossing</h4>
+              <p>State visitation frequency scoring favors cautious waiting / proceed decisions at a pedestrian crossing.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/successful/BlockedIntersection.jpg" data-src="assets/videos/successful/BlockedIntersection.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Blocked Intersection</h4>
+              <p>Behavior selection around a congested intersection with hybrid A* candidates.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/successful/HardBreakRoute.jpg" data-src="assets/videos/successful/HardBreakRoute.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Hard Brake Route</h4>
+              <p>Emergency-style deceleration with majority-vote stabilized stop / proceed labels.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/successful/ParkingCutIn.jpg" data-src="assets/videos/successful/ParkingCutIn.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Parking Cut-In</h4>
+              <p>Reactive response when a parked vehicle cuts into the ego corridor.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/successful/ParkingCrossingPOedestirans.jpg" data-src="assets/videos/successful/ParkingCrossingPOedestirans.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Parking Crossing Pedestrians</h4>
+              <p>Combined parked-vehicle and pedestrian interaction under state visitation frequency guided scoring.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/successful/OppsiteVehicleRunningRedLight.jpg" data-src="assets/videos/successful/OppsiteVehicleRunningRedLight.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Opposite Vehicle Running Red Light</h4>
+              <p>Cautious behavior when an opposing vehicle violates the traffic light.</p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="video-group-title">Safe but Unsuccessful Scenarios</h3>
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/safe_but_unsuccessful/ConstructionObstacle_3.jpg" data-src="assets/videos/safe_but_unsuccessful/ConstructionObstacle_3.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Construction Obstacle</h4>
+              <p>The vehicle stops safely before entering an unsafe construction-related traffic situation.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/safe_but_unsuccessful/EnterActorFlow.jpg" data-src="assets/videos/safe_but_unsuccessful/EnterActorFlow.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Enter Actor Flow</h4>
+              <p>Merging into dense actor flow remains difficult; the stack prefers a safe stop over an unsafe entry.</p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="video-group-title">Non-successful Scenarios</h3>
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/non_successful/AccidentTwoWays.jpg" data-src="assets/videos/non_successful/AccidentTwoWays.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Accident Two Ways</h4>
+              <p>Single-frame state visitation frequency struggles with gap acceptance in a two-way accident scene.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls preload="none" poster="assets/posters/non_successful/ConstructionObstacleTwoWays.jpg" data-src="assets/videos/non_successful/ConstructionObstacleTwoWays.mp4"></video>
+            </div>
+            <div class="meta">
+              <h4>Construction Obstacle Two Ways</h4>
+              <p>Dense opposing traffic around a construction obstacle leads to an unsuccessful interaction.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="selected-routes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Scenario IDs for the Selected Validation Dataset</h2>
+          <p>
+            Overview of the 44 Bench2Drive scenario types considered for constructing the selected evaluation dataset.
+            The selected dataset contains 38 scenarios from the <em>valid</em> and <em>safe but unsuccessful</em> scenario groups,
+            while <em>non-functional</em> and <em>initialization failure</em> scenarios are listed for completeness but excluded from the selected evaluation.
+          </p>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Selected validation scenario route IDs">
+          <table class="route-table">
+            <thead>
+              <tr>
+                <th>Scenario Type</th>
+                <th>Route ID</th>
+                <th>Scenario Group</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Accident</td><td>24240</td><td><em>valid</em></td></tr>
+              <tr><td>AccidentTwoWays</td><td>25857</td><td><em>valid</em></td></tr>
+              <tr><td>BlockedIntersection</td><td>27494</td><td><em>valid</em></td></tr>
+              <tr><td>ConstructionObstacle</td><td>24795</td><td><em>safe but unsuccessful</em></td></tr>
+              <tr><td>ConstructionObstacleTwoWays</td><td>25424</td><td><em>valid</em></td></tr>
+              <tr><td>ControlLoss</td><td>—</td><td><em>initialization failure</em></td></tr>
+              <tr><td>CrossingBicycleFlow</td><td>3086</td><td><em>valid</em></td></tr>
+              <tr><td>DynamicObjectCrossing</td><td>24333</td><td><em>valid</em></td></tr>
+              <tr><td>EnterActorFlow</td><td>3749</td><td><em>valid</em></td></tr>
+              <tr><td>HardBrakeRoute</td><td>3540</td><td><em>valid</em></td></tr>
+              <tr><td>HazardAtSideLane</td><td>1790</td><td><em>valid</em></td></tr>
+              <tr><td>HazardAtSideLaneTwoWays</td><td>25955</td><td><em>valid</em></td></tr>
+              <tr><td>HighwayCutIn</td><td>3813</td><td><em>valid</em></td></tr>
+              <tr><td>HighwayExit</td><td>—</td><td><em>non-functional</em></td></tr>
+              <tr><td>InterurbanActorFlow</td><td>—</td><td><em>non-functional</em></td></tr>
+              <tr><td>InterurbanAdvancedActorFlow</td><td>24078</td><td><em>valid</em></td></tr>
+              <tr><td>InvadingTurn</td><td>2790</td><td><em>valid</em></td></tr>
+              <tr><td>LaneChange</td><td>17563</td><td><em>safe but unsuccessful</em></td></tr>
+              <tr><td>MergerIntoSlowTraffic</td><td>—</td><td><em>non-functional</em></td></tr>
+              <tr><td>MergerIntoSlowTrafficV2</td><td>—</td><td><em>non-functional</em></td></tr>
+              <tr><td>NonSignalizedJunctionLeftTurn</td><td>2084</td><td><em>safe but unsuccessful</em></td></tr>
+              <tr><td>NonSignalizedJunctionLeftTurnEnterFlow</td><td>28087</td><td><em>safe but unsuccessful</em></td></tr>
+              <tr><td>NonSignalizedJunctionRightTurn</td><td>2903</td><td><em>valid</em></td></tr>
+              <tr><td>OppositeVehicleRunningRedLight</td><td>2844</td><td><em>valid</em></td></tr>
+              <tr><td>OppositeVehicleTakingPriority</td><td>2913</td><td><em>valid</em></td></tr>
+              <tr><td>ParkedObstacle</td><td>24757</td><td><em>valid</em></td></tr>
+              <tr><td>ParkedObstacleTwoWays</td><td>3457</td><td><em>valid</em></td></tr>
+              <tr><td>ParkingCrossingPedestrian</td><td>3255</td><td><em>valid</em></td></tr>
+              <tr><td>ParkingCutIn</td><td>1711</td><td><em>valid</em></td></tr>
+              <tr><td>ParkingExit</td><td>—</td><td><em>non-functional</em></td></tr>
+              <tr><td>PedestrianCrossing</td><td>27515</td><td><em>valid</em></td></tr>
+              <tr><td>SignalizedJunctionLeftTurn</td><td>3936</td><td><em>safe but unsuccessful</em></td></tr>
+              <tr><td>SignalizedJunctionLeftTurnEnterFlow</td><td>28229</td><td><em>safe but unsuccessful</em></td></tr>
+              <tr><td>SignalizedJunctionRightTurn</td><td>26956</td><td><em>safe but unsuccessful</em></td></tr>
+              <tr><td>StaticCutIn</td><td>26396</td><td><em>valid</em></td></tr>
+              <tr><td>T-junction</td><td>28035</td><td><em>valid</em></td></tr>
+              <tr><td>VanillaNonSignalizedTurn</td><td>3890</td><td><em>valid</em></td></tr>
+              <tr><td>VanillaNonSignalizedTurnEncounterStopsign</td><td>3184</td><td><em>valid</em></td></tr>
+              <tr><td>VanillaSignalizedTurnEncounterGreenLight</td><td>14909</td><td><em>valid</em></td></tr>
+              <tr><td>VanillaSignalizedTurnEncounterRedLight</td><td>3869</td><td><em>valid</em></td></tr>
+              <tr><td>VehicleOpensDoorTwoWays</td><td>3476</td><td><em>valid</em></td></tr>
+              <tr><td>VehicleTurningRoute</td><td>3712</td><td><em>valid</em></td></tr>
+              <tr><td>VehicleTurningRoutePedestrian</td><td>11381</td><td><em>valid</em></td></tr>
+              <tr><td>YieldToEmergencyVehicle</td><td>3364</td><td><em>safe but unsuccessful</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Supplementary material for an anonymous IEEE RA-L submission.</p>
+    </div>
+  </footer>
+
+  <script src="js/vendor/chart.umd.min.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
